@@ -1,5 +1,5 @@
 # Resident Sleeper v2.0
-A shutdown timer app with a terminal aesthetic, built with Electron.
+A shutdown timer app with two switchable themes, built with Electron.
 
 ![version](https://img.shields.io/badge/version-2.0.0-red)
 ![platform](https://img.shields.io/badge/platform-Windows-blue)
@@ -10,10 +10,12 @@ A shutdown timer app with a terminal aesthetic, built with Electron.
 ## Features
 - Countdown timer with HH:MM:SS display
 - Quick presets: 30 minutes, 1 hour, 2 hours
-- Custom shutdown time with decimal support (e.g. 1.5h)
-- Cancel shutdown at any time
+- Custom shutdown time with decimal support (e.g. 1.5h, use a dot)
+- Cancel shutdown at any time (cancel first before setting a new time)
+- Two themes: red CRT terminal and Nightfall, switched with the ◐ button
+- Animated theme switching and register panel, different for each theme
 - Session log with indexed entries (date, option, shutdown time)
-- Log persists between sessions and loads last session on startup
+- Log persists between sessions; the countdown is restored after reopening the app
 - Frameless window with drag support and saved position
 
 ## Download
@@ -23,7 +25,7 @@ Open PowerShell and run:
 ```powershell
 iwr -useb https://raw.githubusercontent.com/PLayPool14/Public-Services/main/install.ps1 | iex
 ```
-This downloads the latest release, extracts it to `%LOCALAPPDATA%\ResidentSleeper`, and optionally creates a desktop shortcut and launches the app for you.
+This downloads the latest release, extracts it to `%LOCALAPPDATA%\ResidentSleeper`, and optionally creates a desktop shortcut and launches the app for you. Close the app before updating.
 
 ### Option 2: Manual download
 Grab the latest `.zip` from [Releases](../../releases), extract it anywhere, and run `ResidentSleeper.exe`. No install needed.
@@ -43,7 +45,7 @@ To build the installer:
 ```bash
 npm run build
 ```
-Output will be in the `dist/` folder.
+Output: `dist/ResidentSleeper_setup.exe`
 
 ## Log file
 `RS_LOG.txt` is saved next to the `.exe` file. Each entry contains:
