@@ -251,26 +251,190 @@
         pointer-events: none;
         z-index: 9999;
     }
+
+    /* ===== PRZEŁĄCZNIK MOTYWU ===== */
+    .title-actions { display: flex; gap: 8px; }
+    .title-actions .theme-btn {
+        width: auto; margin: 0; padding: 2px 8px; font-size: 11px;
+        background: #2a0000; color: #ff4444; border: 1px solid #cc0000;
+    }
+    #dial { display: flow-root; flex-shrink: 0; }
+    .presets { display: flex; flex-direction: column; }
+
+    /* elementy z nazwą "przelatują" na nowe miejsce przy zmianie motywu */
+    #titleText { view-transition-name: title-text; }
+    h1 { view-transition-name: heading; }
+    #dial { view-transition-name: dial; }
+    #p1 { view-transition-name: p1; }
+    #p2 { view-transition-name: p2; }
+    #p3 { view-transition-name: p3; }
+    .custom-row { view-transition-name: custom; }
+    .danger { view-transition-name: cancel; }
+    #toggleBtn { view-transition-name: register-btn; }
+    ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.4,0,.2,1); }
+    ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .6s; }
+
+    /* ===== CRT (czerwony terminal) ===== */
+    body:not(.cyber)::after {
+        background:
+            radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.6) 100%),
+            repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(0,0,0,.28) 2px, rgba(0,0,0,.28) 3px);
+        animation: crt-flicker .18s steps(2) infinite;
+    }
+    body:not(.cyber)::before {
+        content: ''; position: fixed; left: 0; right: 0; top: 0; height: 130px;
+        background: linear-gradient(transparent, rgba(255,40,40,.07), transparent);
+        pointer-events: none; z-index: 9998;
+        animation: crt-roll 6s linear infinite;
+    }
+    body:not(.cyber) #countdown, body:not(.cyber) h1 {
+        text-shadow: -1px 0 rgba(255,0,90,.55), 1px 0 rgba(255,120,0,.45), 0 0 14px #ff0000aa;
+    }
+    @keyframes crt-flicker { 50% { opacity: .92; } }
+    @keyframes crt-roll { from { transform: translateY(-130px); } to { transform: translateY(100vh); } }
+
+    /* ===== MOTYW ALIEN (klimat dawnych skórek odtwarzaczy) ===== */
+    body.cyber {
+        color: #9fe8ff; border-color: #6b7785;
+        background: radial-gradient(ellipse at 30% 0%, #3a434f, #161a20 55%, #07090c);
+    }
+    body.cyber::after { display: none; }
+    .cyber .title-bar {
+        background: linear-gradient(#aab4c0, #5a6472 45%, #2b313a 55%, #434b57);
+        color: #071016; text-shadow: 0 1px 0 #ffffff66; border-bottom: 1px solid #000;
+    }
+    .cyber .title-actions .theme-btn, .cyber .close-btn {
+        background: radial-gradient(circle at 50% 30%, #6d7886, #1b2027); border: 1px solid #000;
+        border-radius: 50%; width: 24px; height: 24px; padding: 0; line-height: 22px; text-align: center;
+        color: #9fe8ff; box-shadow: inset 0 1px 0 #ffffff55;
+    }
+    .cyber .close-btn { color: #ffb3b3; }
+    .cyber .control-panel { border-right: 2px solid #000; box-shadow: 1px 0 0 #ffffff22; }
+    .cyber h1 { color: #b9c4d0; border: none; font-size: 12px; letter-spacing: 8px; margin-bottom: 0; text-shadow: 0 -1px 0 #000; }
+
+    /* tarcza w metalowej oprawie */
+    .cyber .progress-wrap { display: none; }
+    .cyber #dial {
+        width: 224px; height: 224px; margin: 6px auto 12px; border-radius: 50%;
+        display: grid; place-items: center; position: relative;
+        background: conic-gradient(rgba(255,255,255,.08) 0, rgba(235,245,255,.75) var(--pct, 0%), #10141a var(--pct, 0%));
+        box-shadow: 0 0 0 4px #1a1f26, 0 0 0 6px #8b96a5, 0 0 0 9px #222831, 0 10px 24px #000c;
+    }
+    /* delikatny, powoli gasnący i wracający blask */
+    .cyber #dial::after {
+        content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+        box-shadow: 0 0 22px rgba(220,240,255,.35); animation: breathe 3.5s ease-in-out infinite;
+    }
+    @keyframes breathe { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .cyber #dial::before {
+        content: ''; position: absolute; inset: 11px; border-radius: 50%;
+        background: radial-gradient(circle at 50% 35%, #12303c, #03090d 70%);
+        box-shadow: inset 0 4px 14px #000;
+    }
+    .cyber #countdown { position: relative; margin: 0; font-size: 30px; letter-spacing: 2px; color: #9fe8ff; text-shadow: 0 0 10px #4fd6ffaa; }
+
+    .cyber button {
+        background: linear-gradient(#59636f, #2b323b 48%, #181d23 52%, #262d36);
+        color: #cdefff; border: 1px solid #000; border-radius: 4px;
+        box-shadow: inset 0 1px 0 #ffffff40, 0 2px 5px #000a;
+    }
+    .cyber button:hover { background: linear-gradient(#7b8897, #3b4652 48%, #232b34 52%, #35404c); color: #fff; border-color: #000; text-shadow: 0 0 8px #7fe0ff; }
+
+    /* presety: ścięte, "obce" przyciski w rzędzie */
+    .cyber .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 20px; }
+    .cyber .presets button { width: 100%; height: 62px; margin: 0; border-radius: 0; }
+    .cyber #p1 { clip-path: polygon(22% 0, 100% 0, 88% 100%, 0 100%, 0 30%); }
+    .cyber #p2 { clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+    .cyber #p3 { clip-path: polygon(0 0, 78% 0, 100% 30%, 100% 100%, 12% 100%); }
+
+    /* wyświetlacz LCD */
+    .cyber .custom-row { border: 2px solid #000; border-radius: 8px; background: #06141a; color: #5fb6d0; margin-top: 12px; box-shadow: inset 0 2px 10px #000, 0 1px 0 #ffffff30; }
+    .cyber input { background: #0b2430; color: #9fe8ff; border-color: #1d5266; }
+    .cyber .danger { color: #ff8a8a !important; border-color: #000 !important; clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); }
+    .cyber .danger:hover { background: #7a1c1c !important; color: #fff !important; }
+    .cyber #toggleBtn { color: #aeb9c6 !important; border-color: #000 !important; border-radius: 20px; }
+    .cyber .footer { color: #8794a3; }
+    .cyber #appPath { color: #4d5866; }
+
+    .cyber .log-panel { background: #06141a; border-left: 2px solid #000; }
+    .cyber .log-header { background: linear-gradient(#59636f, #232932); color: #cdefff; border-color: #000; text-shadow: none; }
+    .cyber .log-container { background: #06141a; }
+    .cyber .log-container::-webkit-scrollbar-track { background: #0b1218; }
+    .cyber .log-container::-webkit-scrollbar-thumb { background: #59636f; }
+    .cyber table { color: #9fe8ff; }
+    .cyber th, .cyber td { border-color: #12303c; }
+    .cyber th { background: #0b2430; color: #5fb6d0; }
+    .cyber tr:hover td { background: #0b2430; }
+    .cyber .cancelled-row td { color: #ff9a9a; background: #24141a; }
+    .cyber .active-row td { color: #fff; text-shadow: 0 0 6px #fff8; }
+    .cyber .clear-logs-btn { border-radius: 0; border: none; border-top: 1px solid #000; }
+
+    /* zaokrąglone kształty */
+    .cyber .presets { grid-template-columns: repeat(3, 101px); justify-content: center; }
+    .cyber #p1 { clip-path: path('M30 0 H89 Q101 0 101 12 L92 52 Q90 62 78 62 H14 Q0 62 0 48 V26 Q0 19 6 15 L20 4 Q24 0 30 0 Z'); }
+    .cyber #p2 { clip-path: path('M18 0 H83 Q93 0 94 10 L101 48 Q102 62 88 62 H13 Q-1 62 0 48 L7 10 Q8 0 18 0 Z'); }
+    .cyber #p3 { clip-path: path('M12 0 H71 Q77 0 81 4 L95 15 Q101 19 101 26 V48 Q101 62 87 62 H23 Q11 62 9 52 L0 12 Q0 0 12 0 Z'); }
+    .cyber .danger { width: 300px; height: 40px; clip-path: path('M24 0 H276 Q283 0 288 5 L297 14 Q303 20 297 26 L288 35 Q283 40 276 40 H24 Q17 40 12 35 L3 26 Q-3 20 3 14 L12 5 Q17 0 24 0 Z'); }
+    .cyber .custom-row { border-radius: 18px; }
+    .cyber input, .cyber .custom-row button { border-radius: 12px; }
+
+    /* tytuł w drugim motywie */
+    .cyber .title-bar { background: linear-gradient(#3d4652, #20262e 50%, #141920); color: #e8f4ff; text-shadow: 0 0 8px rgba(180,220,255,.55); letter-spacing: 4px; }
+
+    .empty-cell { text-align: center !important; padding: 24px !important; color: #660000; }
+    .cyber .empty-cell { color: #6f93a6; }
+
+    /* ===== otwieranie rejestru ===== */
+    /* CRT: kreska -> pełny ekran, jak włączany kineskop */
+    body:not(.cyber) .log-panel.opening { animation: crt-on .45s ease-out; }
+    body:not(.cyber) .log-panel.closing { animation: crt-off .35s ease-in forwards; }
+    @keyframes crt-on {
+        0%   { transform: scale(0, .004); filter: brightness(6); }
+        40%  { transform: scale(1, .004); filter: brightness(6); }
+        100% { transform: scale(1, 1);    filter: brightness(1); }
+    }
+    @keyframes crt-off {
+        0%   { transform: scale(1, 1);    filter: brightness(1); }
+        60%  { transform: scale(1, .004); filter: brightness(6); }
+        100% { transform: scale(0, .004); filter: brightness(6); }
+    }
+    /* drugi motyw: panel wysuwa się jak szuflada, wiersze wpadają po kolei */
+    .cyber .log-panel.opening { animation: drawer-in .5s cubic-bezier(.2,.8,.2,1); }
+    .cyber .log-panel.closing { animation: drawer-out .35s ease-in forwards; }
+    .cyber .log-panel.opening tr { animation: row-in .4s ease-out backwards; }
+    .cyber .log-panel.opening tr:nth-child(2) { animation-delay: .06s; }
+    .cyber .log-panel.opening tr:nth-child(3) { animation-delay: .12s; }
+    .cyber .log-panel.opening tr:nth-child(4) { animation-delay: .18s; }
+    .cyber .log-panel.opening tr:nth-child(5) { animation-delay: .24s; }
+    .cyber .log-panel.opening tr:nth-child(n+6) { animation-delay: .3s; }
+    @keyframes drawer-in  { from { clip-path: inset(0 100% 0 0); transform: translateX(-40px); opacity: 0; } to { clip-path: inset(0 0 0 0); transform: none; opacity: 1; } }
+    @keyframes drawer-out { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 100% 0 0); transform: translateX(-40px); opacity: 0; } }
+    @keyframes row-in { from { opacity: 0; transform: translateX(-18px); } }
 </style>
 </head>
 <body>
 
 <div class="title-bar" id="titleBar">
-    <span> RESIDENT SLEEPER v2.0</span>
-    <span class="close-btn" id="closeBtn">X</span>
+    <span id="titleText"> RESIDENT SLEEPER v2.0</span>
+    <div class="title-actions">
+        <button class="theme-btn" id="themeBtn" title="Zmień wygląd">◐</button>
+        <span class="close-btn" id="closeBtn">X</span>
+    </div>
 </div>
 
 <div class="main-layout">
     <div class="control-panel">
         <h1>TIMER</h1>
-        <span id="countdown">00:00:00</span>
+        <div id="dial"><span id="countdown">00:00:00</span></div>
         <div class="progress-wrap">
             <div id="progressBar"></div>
         </div>
 
-        <button onclick="logAndShutdown(1800, '30m')">30 MINUTES</button>
-        <button onclick="logAndShutdown(3600, '1h')">1 HOUR</button>
-        <button onclick="logAndShutdown(7200, '2h')">2 HOURS</button>
+        <div class="presets">
+            <button id="p1" onclick="logAndShutdown(1800, '30m')">30 MINUTES</button>
+            <button id="p2" onclick="logAndShutdown(3600, '1h')">1 HOUR</button>
+            <button id="p3" onclick="logAndShutdown(7200, '2h')">2 HOURS</button>
+        </div>
 
         <div class="custom-row">
             Shutdown in: <input type="text" id="customTime" value="1.5"> H
@@ -309,7 +473,7 @@
     // --- DRAG ---
     var dragging = false, startX, startY;
     document.getElementById('titleBar').addEventListener('mousedown', function(e) {
-        if (e.target.id === 'closeBtn') return;
+        if (e.target.id === 'closeBtn' || e.target.id === 'themeBtn') return;
         dragging = true; startX = e.screenX; startY = e.screenY;
     });
     document.addEventListener('mousemove', function(e) {
@@ -325,6 +489,19 @@
     document.getElementById('closeBtn').addEventListener('click', function() {
         window.api.savePosition();
         window.api.close();
+    });
+
+    // --- MOTYW ---
+    function applyTheme(cyber) {
+        document.body.classList.toggle('cyber', cyber);
+        document.getElementById('titleText').textContent = cyber ? ' NIGHTFALL // v2.0' : ' RESIDENT SLEEPER v2.0';
+    }
+    try { applyTheme(localStorage.getItem('rs-theme') === 'cyber'); } catch (e) {}
+    document.getElementById('themeBtn').addEventListener('click', function() {
+        var cyber = !document.body.classList.contains('cyber');
+        if (document.startViewTransition) document.startViewTransition(function() { applyTheme(cyber); });
+        else applyTheme(cyber);
+        try { localStorage.setItem('rs-theme', cyber ? 'cyber' : 'classic'); } catch (e) {}
     });
 
     // --- IPC ---
@@ -369,7 +546,12 @@
         document.getElementById('countdown').innerText = pad(h) + ":" + pad(m) + ":" + pad(s);
         // progress bar
         var pct = totalSeconds > 0 ? ((totalSeconds - remainingSeconds) / totalSeconds * 100) : 0;
+        setProgress(pct);
+    }
+
+    function setProgress(pct) {
         document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('dial').style.setProperty('--pct', pct + '%');
     }
 
     function startVisualTimer(sec, total) {
@@ -384,7 +566,7 @@
             } else {
                 clearInterval(timerInterval);
                 currentSessionID = "0";
-                document.getElementById('progressBar').style.width = '100%';
+                setProgress(100);
             }
         }, 1000);
     }
@@ -462,7 +644,7 @@
                 }
             }
         } else {
-            html += "<tr><td colspan='4' style='text-align:center;padding:24px;color:#330000;'>Register is empty.</td></tr>";
+            html += "<tr><td colspan='4' class='empty-cell'>Register is empty.</td></tr>";
         }
         html += "</table>";
         document.getElementById('logTableBody').innerHTML = html;
@@ -498,18 +680,32 @@
         if (isLogVisible) doReadLog(function(d) { handleRefreshLogs(d); });
     }
 
+    var logCloseTimer = null;
+
     function toggleLogView() {
-        if (!isLogVisible) {
-            window.api.resize(780, 702);
-            document.getElementById('logPanel').style.display = 'flex';
-            doReadLog(function(d) { handleRefreshLogs(d); });
-            document.getElementById('toggleBtn').innerText = 'HIDE REGISTER';
-        } else {
-            window.api.resize(364, 702);
-            document.getElementById('logPanel').style.display = 'none';
-            document.getElementById('toggleBtn').innerText = 'VIEW REGISTER';
-        }
+        var panel = document.getElementById('logPanel');
+        var btn = document.getElementById('toggleBtn');
+        clearTimeout(logCloseTimer);
+        panel.classList.remove('opening', 'closing');
         isLogVisible = !isLogVisible;
+        if (isLogVisible) {
+            window.api.resize(780, 702);
+            panel.style.display = 'flex';
+            void panel.offsetWidth; // restart animacji
+            panel.classList.add('opening');
+            logCloseTimer = setTimeout(function() { panel.classList.remove('opening'); }, 800);
+            doReadLog(function(d) { handleRefreshLogs(d); });
+            btn.innerText = 'HIDE REGISTER';
+        } else {
+            panel.classList.add('closing');
+            btn.innerText = 'VIEW REGISTER';
+            // okno zmniejszamy dopiero po animacji
+            logCloseTimer = setTimeout(function() {
+                panel.style.display = 'none';
+                panel.classList.remove('closing');
+                window.api.resize(364, 702);
+            }, 350);
+        }
     }
 
     function clearLogs() {
