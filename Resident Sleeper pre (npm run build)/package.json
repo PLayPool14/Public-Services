@@ -2,6 +2,7 @@
   "name": "resident-sleeper",
   "version": "2.0.0",
   "description": "Resident Sleeper - shutdown timer",
+  "author": "GlaSSWalker",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
